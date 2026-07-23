@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Darthi A — AI/ML Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #11151A;
+    --bg-raised: #171C22;
+    --line: #262D36;
+    --text: #E9EDF0;
+    --text-dim: #7C8896;
+    --mint: #6EE7C0;
+    --amber: #F2A65A;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  ::selection { background: var(--mint); color: #11151A; }
+  a { color: inherit; text-decoration: none; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+
+  /* ---------- Nav ---------- */
+  nav {
+    position: fixed; top:0; left:0; right:0; z-index: 100;
+    background: rgba(17,21,26,0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display:flex; align-items:center; justify-content:space-between; height:64px; }
+  .logo { font-family:'Space Grotesk'; font-weight:700; font-size:1.1rem; letter-spacing:0.02em; }
+  .logo span { color: var(--mint); }
+  .navlinks { display:flex; gap:28px; font-size:0.88rem; color:var(--text-dim); }
+  .navlinks a:hover { color: var(--text); }
+  @media (max-width:700px){ .navlinks{ display:none; } }
+
+  /* ---------- Hero ---------- */
+  header.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex; align-items:center;
+    padding-top: 64px;
+    overflow: hidden;
+  }
+  .hero-grid {
+    display:grid; grid-template-columns: 1.1fr 0.9fr; gap:40px; align-items:center; width:100%;
+  }
+  @media (max-width: 860px){ .hero-grid{ grid-template-columns: 1fr; } }
+
+  .eyebrow {
+    font-family:'JetBrains Mono'; font-size:0.78rem; color: var(--mint);
+    letter-spacing: 0.08em; display:flex; align-items:center; gap:10px; margin-bottom:22px;
+  }
+  .eyebrow::before {
+    content:''; width:7px; height:7px; border-radius:50%; background:var(--mint);
+    box-shadow: 0 0 8px var(--mint);
+    animation: blink 1.8s ease-in-out infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.25;} }
+
+  h1.name {
+    font-family:'Space Grotesk'; font-weight:700;
+    font-size: clamp(2.4rem, 6vw, 4rem); line-height:1.05; letter-spacing:-0.01em;
+  }
+  h1.name .accent { color: var(--mint); }
+  .role {
+    font-family:'Space Grotesk'; font-weight:500; font-size:1.25rem; color: var(--text-dim);
+    margin-top: 14px;
+  }
+  .hero-desc { max-width: 480px; color: var(--text-dim); margin-top: 20px; font-size:0.98rem; }
+  .hero-cta { display:flex; gap:14px; margin-top:34px; flex-wrap:wrap; }
+  .btn {
+    padding: 12px 22px; border-radius: 6px; font-size:0.9rem; font-weight:500;
+    border: 1px solid var(--line); transition: all 0.2s ease;
+    font-family:'Inter';
+  }
+  .btn.primary { background: var(--mint); color:#0B0E12; border-color:var(--mint); }
+  .btn.primary:hover { background: #85EFC9; }
+  .btn.ghost:hover { border-color: var(--text-dim); background: var(--bg-raised); }
+
+  /* Hand rig */
+  .rig-wrap {
+    position: relative; height: 420px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  #rig { width:100%; height:100%; }
+  .rig-caption {
+    position:absolute; bottom: 6px; left:50%; transform:translateX(-50%);
+    font-family:'JetBrains Mono'; font-size:0.72rem; color: var(--text-dim);
+    text-align:center;
+  }
+  #coord { color: var(--mint); }
+
+  section { padding: 110px 0; border-top: 1px solid var(--line); }
+  .kicker {
+    font-family:'JetBrains Mono'; font-size:0.78rem; color: var(--amber);
+    letter-spacing:0.08em; margin-bottom:14px;
+  }
+  h2.h {
+    font-family:'Space Grotesk'; font-weight:600; font-size: clamp(1.7rem,3.5vw,2.3rem);
+    margin-bottom: 24px; letter-spacing:-0.01em;
+  }
+
+  /* About */
+  .about-grid { display:grid; grid-template-columns: 1.3fr 1fr; gap:60px; }
+  @media (max-width:800px){ .about-grid{ grid-template-columns:1fr; } }
+  .about-grid p { color: var(--text-dim); margin-bottom:16px; max-width: 560px; }
+  .stat-list { display:flex; flex-direction:column; gap:22px; }
+  .stat { border-left: 2px solid var(--mint); padding-left:16px; }
+  .stat .num { font-family:'Space Grotesk'; font-weight:700; font-size:1.5rem; }
+  .stat .label { color:var(--text-dim); font-size:0.85rem; }
+
+  /* Projects */
+  .proj-grid { display:grid; grid-template-columns: repeat(2,1fr); gap:20px; }
+  @media (max-width:800px){ .proj-grid{ grid-template-columns:1fr; } }
+  .card {
+    background: var(--bg-raised); border:1px solid var(--line); border-radius:10px;
+    padding: 26px; transition: border-color 0.2s ease, transform 0.2s ease;
+    display:flex; flex-direction:column; height:100%;
+  }
+  .card:hover { border-color: var(--mint); transform: translateY(-3px); }
+  .card .tag {
+    font-family:'JetBrains Mono'; font-size:0.68rem; color: var(--mint);
+    background: rgba(110,231,192,0.08); border:1px solid rgba(110,231,192,0.25);
+    padding:3px 9px; border-radius:20px; display:inline-block; margin-bottom:14px; width:fit-content;
+  }
+  .card h3 { font-family:'Space Grotesk'; font-size:1.1rem; margin-bottom:10px; }
+  .card p { color:var(--text-dim); font-size:0.88rem; flex-grow:1; }
+  .card .stack { font-family:'JetBrains Mono'; font-size:0.72rem; color:var(--text-dim); margin-top:16px; }
+  .card .links { display:flex; gap:14px; margin-top:16px; font-size:0.82rem; }
+  .card .links a { color: var(--amber); border-bottom:1px solid transparent; }
+  .card .links a:hover { border-color: var(--amber); }
+
+  /* Skills */
+  .skill-groups { display:grid; grid-template-columns: repeat(4,1fr); gap:24px; }
+  @media (max-width:800px){ .skill-groups{ grid-template-columns: repeat(2,1fr); } }
+  .skill-group h4 {
+    font-family:'JetBrains Mono'; font-size:0.75rem; color:var(--amber);
+    margin-bottom:12px; letter-spacing:0.05em;
+  }
+  .skill-group ul { list-style:none; }
+  .skill-group li { color:var(--text-dim); font-size:0.88rem; padding:5px 0; border-bottom:1px dashed var(--line); }
+
+  /* Experience */
+  .timeline { position:relative; padding-left:28px; }
+  .timeline::before { content:''; position:absolute; left:6px; top:6px; bottom:6px; width:1px; background:var(--line); }
+  .t-item { position:relative; padding-bottom:36px; }
+  .t-item:last-child{ padding-bottom:0; }
+  .t-item::before {
+    content:''; position:absolute; left:-28px; top:4px; width:11px; height:11px; border-radius:50%;
+    background: var(--bg); border:2px solid var(--mint);
+  }
+  .t-item .when { font-family:'JetBrains Mono'; font-size:0.78rem; color:var(--mint); margin-bottom:6px; }
+  .t-item h3 { font-family:'Space Grotesk'; font-size:1.05rem; margin-bottom:6px; }
+  .t-item p { color:var(--text-dim); font-size:0.9rem; max-width:600px; }
+
+  /* Certs */
+  .cert-list { display:grid; grid-template-columns: repeat(2,1fr); gap:14px; }
+  @media (max-width:700px){ .cert-list{ grid-template-columns:1fr; } }
+  .cert-list li {
+    list-style:none; background:var(--bg-raised); border:1px solid var(--line); border-radius:8px;
+    padding:16px 18px; font-size:0.9rem; color: var(--text-dim);
+  }
+  .cert-list li b { color: var(--text); display:block; font-family:'Space Grotesk'; margin-bottom:3px; }
+
+  /* Footer */
+  footer { padding: 70px 0 40px; text-align:center; }
+  footer h2 { font-family:'Space Grotesk'; font-size: clamp(1.6rem,4vw,2.4rem); margin-bottom:18px; }
+  footer p { color:var(--text-dim); margin-bottom: 30px; }
+  .foot-links { display:flex; gap:22px; justify-content:center; flex-wrap:wrap; margin-bottom:50px; }
+  .foot-links a {
+    font-family:'JetBrains Mono'; font-size:0.85rem; color: var(--text-dim);
+    border:1px solid var(--line); padding:10px 18px; border-radius:6px;
+  }
+  .foot-links a:hover { color: var(--mint); border-color: var(--mint); }
+  .copyright { color: var(--text-dim); font-size:0.78rem; font-family:'JetBrains Mono'; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .eyebrow::before { animation:none; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">darthi<span>.a</span></div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">OPEN TO AI/ML &amp; DATA ANALYTICS ROLES</div>
+      <h1 class="name">Darthi A<br><span class="accent">builds systems that</span><br>see, sense, and predict.</h1>
+      <div class="role">B.Sc. Artificial Intelligence &amp; Machine Learning · St. Joseph's College, Trichy</div>
+      <p class="hero-desc">
+        I build end-to-end ML and computer-vision systems — from XGBoost models tuned with Optuna,
+        to real-time hand-tracking apps deployed as touchless interfaces. Recent internships in
+        GenAI chatbots and applied ML at Femtosoft and Nexila Technologies.
+      </p>
+      <div class="hero-cta">
+        <a class="btn primary" href="#projects">View Projects</a>
+        <a class="btn ghost" href="https://github.com/darthidarthi082" target="_blank">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="rig-wrap">
+      <svg id="rig" viewBox="0 0 300 300"></svg>
+      <div class="rig-caption">tracking hand landmarks · <span id="coord">x: 0.00, y: 0.00</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div>
+      <div class="kicker">// ABOUT</div>
+      <h2 class="h">From dashboards to depth cameras.</h2>
+      <p>I got into AI/ML through data — cleaning it, modelling it, visualizing it — and that's still
+      the backbone of my work: flight-delay prediction with XGBoost, sentiment analysis with VADER,
+      logistics dashboards processing a million records. But the projects I care most about now sit
+      at the intersection of computer vision and interaction: turning a webcam into a steering wheel,
+      a keyboard, a canvas for gesture-driven effects.</p>
+      <p>Currently building <b style="color:var(--text)">Smart Dog</b> — a symptom-to-condition
+      healthcare assistant using XGBoost on a Kaggle diseases/symptoms dataset, with a FastAPI backend
+      in progress.</p>
+    </div>
+    <div class="stat-list">
+      <div class="stat"><div class="num">2</div><div class="label">AI/ML &amp; Data Analyst internships completed</div></div>
+      <div class="stat"><div class="num">10+</div><div class="label">Deployed projects across ML, CV, and dashboards</div></div>
+      <div class="stat"><div class="num">4</div><div class="label">Industry Forage simulations (BCG X, AWS, Samsung, Tata)</div></div>
+      <div class="stat"><div class="num">0.826</div><div class="label">ROC-AUC on FlightSense delay predictor</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="kicker">// SELECTED WORK</div>
+    <h2 class="h">Projects</h2>
+    <div class="proj-grid">
+
+      <div class="card">
+        <span class="tag">COMPUTER VISION</span>
+        <h3>Virtual Steering Wheel</h3>
+        <p>Touchless game controller that reads the tilt angle between both wrists via hand landmark
+        tracking and maps it to held-down arrow keys — jitter-proofed with a dead-zone and grace-frame
+        release logic.</p>
+        <div class="stack">Python · OpenCV · MediaPipe · pynput</div>
+        <div class="links"><a href="https://github.com/darthidarthi082/virtual-steering-wheel" target="_blank">GitHub ↗</a></div>
+      </div>
+
+      <div class="card">
+        <span class="tag">COMPUTER VISION</span>
+        <h3>Doctor Strange Portal Effect</h3>
+        <p>Real-time gesture VFX: open palm summons rotating runes, a left fist plus a circular
+        right-hand motion opens a dual-ring animated portal — all landmark-geometry heuristics, no
+        trained classifier.</p>
+        <div class="stack">Python · OpenCV · MediaPipe</div>
+        <div class="links"><a href="https://github.com/darthidarthi082/dr-strange-portal" target="_blank">GitHub ↗</a></div>
+      </div>
+
+      <div class="card">
+        <span class="tag">COMPUTER VISION</span>
+        <h3>Virtual Keyboard &amp; Air Mouse</h3>
+        <p>Dual-hand touchless HCI system — left hand drives the OS cursor with smoothed pinch-to-click,
+        right hand types on a rendered on-screen keyboard via pinch gestures, both dispatched
+        system-wide.</p>
+        <div class="stack">Python · MediaPipe · PyAutoGUI · pynput</div>
+        <div class="links"><a href="https://github.com/darthidarthi082/virtual-keyboard-airmouse" target="_blank">GitHub ↗</a></div>
+      </div>
+
+      <div class="card">
+        <span class="tag">MACHINE LEARNING</span>
+        <h3>FlightSense — Flight Delay Predictor</h3>
+        <p>XGBoost classifier tuned with Optuna to predict flight delays, achieving 0.826 ROC-AUC.
+        Deployed as a FastAPI backend on Render with a GitHub Pages frontend.</p>
+        <div class="stack">Python · XGBoost · Optuna · FastAPI</div>
+        <div class="links"><a href="https://flight-delay-api-1.onrender.com" target="_blank">Live ↗</a></div>
+      </div>
+
+      <div class="card">
+        <span class="tag">GENERATIVE AI</span>
+        <h3>Logistics Customer Support Chatbot</h3>
+        <p>4-week GenAI internship build at Femtosoft — a logistics support chatbot powered by
+        Llama 3.3-70B via the Groq API, deployed live on Streamlit Cloud.</p>
+        <div class="stack">Python · Streamlit · Groq API · Llama 3.3</div>
+        <div class="links"><a href="https://github.com/darthidarthi082/chatbot" target="_blank">GitHub ↗</a></div>
+      </div>
+
+      <div class="card">
+        <span class="tag">DATA ANALYTICS</span>
+        <h3>Customer Review Sentiment Dashboard</h3>
+        <p>VADER-based sentiment analysis dashboard for customer reviews, built and deployed as an
+        interactive Streamlit app.</p>
+        <div class="stack">Python · VADER (NLTK) · Streamlit</div>
+        <div class="links"><a href="https://github.com/darthidarthi082/Review" target="_blank">GitHub ↗</a></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="kicker">// TOOLKIT</div>
+    <h2 class="h">Skills</h2>
+    <div class="skill-groups">
+      <div class="skill-group">
+        <h4>LANGUAGES</h4>
+        <ul><li>Python</li><li>SQL</li><li>PowerShell</li></ul>
+      </div>
+      <div class="skill-group">
+        <h4>ML / DATA</h4>
+        <ul><li>scikit-learn, XGBoost</li><li>Optuna tuning</li><li>Pandas, NumPy</li><li>Power BI</li></ul>
+      </div>
+      <div class="skill-group">
+        <h4>COMPUTER VISION</h4>
+        <ul><li>MediaPipe</li><li>OpenCV</li><li>Real-time gesture systems</li></ul>
+      </div>
+      <div class="skill-group">
+        <h4>DEPLOYMENT</h4>
+        <ul><li>FastAPI · Render</li><li>Streamlit Cloud</li><li>GitHub Pages</li><li>React · PostgreSQL</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="kicker">// EXPERIENCE</div>
+    <h2 class="h">Where I've worked</h2>
+    <div class="timeline">
+      <div class="t-item">
+        <div class="when">MAY – JUN 2026</div>
+        <h3>AI &amp; ML Intern — Nexila Technologies, Chennai</h3>
+        <p>Applied ML fundamentals across Python, NumPy/Pandas, six core ML algorithms, and clustering;
+        worked on the FlightSense delay-prediction project.</p>
+      </div>
+      <div class="t-item">
+        <div class="when">2026</div>
+        <h3>Data Analyst Intern — Femtosoft Technologies</h3>
+        <p>Built a GenAI logistics chatbot on Llama 3.3-70B via Groq, and a logistics operations
+        dashboard that scaled from an HTML/Chart.js prototype to a React + PostgreSQL + Express.js
+        architecture benchmarked on 1M records.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certs">
+  <div class="wrap">
+    <div class="kicker">// CERTIFICATIONS</div>
+    <h2 class="h">Forage Simulations</h2>
+    <ul class="cert-list">
+      <li><b>BCG X — GenAI</b>Applied generative AI in a strategy-consulting context</li>
+      <li><b>AWS — Solutions Architecture</b>Cloud architecture fundamentals on AWS</li>
+      <li><b>Samsung Innovation Campus — AI</b>Applied AI/ML coursework and simulation</li>
+      <li><b>Tata — Cybersecurity Analyst</b>Cybersecurity analysis fundamentals</li>
+    </ul>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let's build something.</h2>
+    <p>Open to AI/ML and data analytics internships and entry-level roles.</p>
+    <div class="foot-links">
+      <a href="https://github.com/darthidarthi082" target="_blank">GitHub</a>
+      <a href="https://linkedin.com/in/darthi-a-588781340" target="_blank">LinkedIn</a>
+    </div>
+    <div class="copyright">© 2026 Darthi A · Built with Python, MediaPipe, and a bit of stubbornness.</div>
+  </div>
+</footer>
+
+<script>
+  // MediaPipe-style 21-point hand landmark rig, idle-animated + cursor-reactive
+  const svgNS = "http://www.w3.org/2000/svg";
+  const svg = document.getElementById('rig');
+  const coordEl = document.getElementById('coord');
+
+  // Base landmark positions (normalized 0-1), roughly an open-hand pose
+  const base = [
+    [0.50,0.85],[0.38,0.78],[0.30,0.65],[0.25,0.53],[0.22,0.43], // wrist, thumb
+    [0.44,0.55],[0.44,0.38],[0.44,0.26],[0.44,0.16], // index
+    [0.50,0.53],[0.50,0.33],[0.50,0.20],[0.50,0.10], // middle
+    [0.57,0.55],[0.58,0.36],[0.58,0.24],[0.58,0.15], // ring
+    [0.64,0.60],[0.66,0.45],[0.67,0.35],[0.68,0.27]  // pinky
+  ];
+  const connections = [
+    [0,1],[1,2],[2,3],[3,4],
+    [0,5],[5,6],[6,7],[7,8],
+    [0,9],[9,10],[10,11],[11,12],
+    [0,13],[13,14],[14,15],[15,16],
+    [0,17],[17,18],[18,19],[19,20],
+    [5,9],[9,13],[13,17]
+  ];
+
+  let mouseX = 0.5, mouseY = 0.5;
+  let t = 0;
+
+  const lineEls = connections.map(() => {
+    const el = document.createElementNS(svgNS, 'line');
+    el.setAttribute('stroke', '#6EE7C0');
+    el.setAttribute('stroke-opacity', '0.35');
+    el.setAttribute('stroke-width', '1.5');
+    svg.appendChild(el);
+    return el;
+  });
+  const dotEls = base.map((_, i) => {
+    const el = document.createElementNS(svgNS, 'circle');
+    el.setAttribute('r', i === 0 ? 5 : 3.2);
+    el.setAttribute('fill', i === 8 || i === 4 ? '#F2A65A' : '#6EE7C0');
+    svg.appendChild(el);
+    return el;
+  });
+
+  function render() {
+    t += 0.012;
+    const points = base.map(([x, y], i) => {
+      const sway = Math.sin(t + i * 0.4) * 0.012;
+      const px = x + sway + (mouseX - 0.5) * 0.05;
+      const py = y + Math.cos(t * 0.8 + i) * 0.008 + (mouseY - 0.5) * 0.04;
+      return [px * 300, py * 300];
+    });
+    connections.forEach((c, i) => {
+      const [x1, y1] = points[c[0]];
+      const [x2, y2] = points[c[1]];
+      lineEls[i].setAttribute('x1', x1); lineEls[i].setAttribute('y1', y1);
+      lineEls[i].setAttribute('x2', x2); lineEls[i].setAttribute('y2', y2);
+    });
+    points.forEach((p, i) => {
+      dotEls[i].setAttribute('cx', p[0]);
+      dotEls[i].setAttribute('cy', p[1]);
+    });
+    coordEl.textContent = `x: ${mouseX.toFixed(2)}, y: ${mouseY.toFixed(2)}`;
+    requestAnimationFrame(render);
+  }
+
+  document.querySelector('.rig-wrap').addEventListener('mousemove', (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    mouseX = (e.clientX - rect.left) / rect.width;
+    mouseY = (e.clientY - rect.top) / rect.height;
+  });
+
+  render();
+</script>
+
+</body>
+</html>
